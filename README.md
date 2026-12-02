@@ -16,7 +16,7 @@
 ## Requirements
 
 - [Docker Engine](https://docs.docker.com/engine/install/)
-- [Docker Compose v2](https://docs.docker.com/compose/install/) (`docker compose`)
+- [Docker Compose](https://docs.docker.com/compose/install/)
 
 ## Usage
 
