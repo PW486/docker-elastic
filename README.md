@@ -1,18 +1,10 @@
 <h1 align="center">🐳 Docker Elastic Stack</h1>
 <p align="center">
-  <a href="https://travis-ci.com/PW486/docker-elastic">
-    <img alt="Travis (.com)" src="https://img.shields.io/travis/com/PW486/docker-elastic.svg?style=flat-square">
-  </a>
-  <a href="https://github.com/PW486/docker-elastic/stargazers">
-    <img alt="GitHub stars" src="https://img.shields.io/github/stars/PW486/docker-elastic?style=flat-square&color=yellow">
-  </a>
-  <a href="https://github.com/PW486/docker-elastic/network">
-    <img alt="GitHub forks" src="https://img.shields.io/github/forks/PW486/docker-elastic?style=flat-square">
-  </a>
+  <a href="https://travis-ci.com/PW486/docker-elastic"><img alt="Travis (.com)" src="https://img.shields.io/travis/com/PW486/docker-elastic.svg?style=flat-square"></a>
+  <a href="https://github.com/PW486/docker-elastic/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/PW486/docker-elastic?style=flat-square&color=yellow"></a>
+  <a href="https://github.com/PW486/docker-elastic/network"><img alt="GitHub forks" src="https://img.shields.io/github/forks/PW486/docker-elastic?style=flat-square"></a>
   <img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/PW486/docker-elastic.svg?style=flat-square&color=red">
-  <a href="https://github.com/PW486/docker-elastic/blob/master/LICENSE">
-    <img alt="GitHub license" src="https://img.shields.io/github/license/PW486/docker-elastic?style=flat-square">
-  </a>
+  <a href="https://github.com/PW486/docker-elastic/blob/master/LICENSE"><img alt="GitHub license" src="https://img.shields.io/github/license/PW486/docker-elastic?style=flat-square"></a>
 </p>
 
 > NGINX log visualization provided by Elastic Stack
