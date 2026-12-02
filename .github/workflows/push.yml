@@ -1,18 +1,54 @@
 name: Docker Build CI
 
-on: [push]
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-    - uses: actions/checkout@v1
-    - name: Build Docker images
-      run: docker-compose build
-    - name: Start containers
-      run: docker-compose up -d
-    - run: sleep 30
-    - name: Check containers
-      run: docker-compose ps
-    - name: Stop containers
-      run: docker-compose down -v
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Docker versions
+        run: |
+          docker --version
+          docker compose version
+
+      - name: Raise vm.max_map_count for Elasticsearch
+        run: sudo sysctl -w vm.max_map_count=262144
+
+      - name: Build Docker images
+        run: docker compose build
+
+      - name: Start containers
+        run: docker compose up -d
+
+      - name: Wait for Elasticsearch
+        run: |
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent --show-error http://localhost:9200 > /dev/null; then
+              echo "Elasticsearch is ready"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Elasticsearch did not become ready in time" >&2
+          docker compose logs elasticsearch
+          exit 1
+
+      - name: Check containers
+        run: docker compose ps
+
+      - name: Show container logs
+        if: always()
+        run: docker compose logs --no-color
+
+      - name: Stop containers
+        if: always()
+        run: docker compose down -v
