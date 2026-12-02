@@ -15,14 +15,14 @@
 
 ## Requirements
 
-- [Docker Engine](https://docs.docker.com/install)
-- [Docker Compose](https://docs.docker.com/compose/install)
+- [Docker Engine](https://docs.docker.com/engine/install/)
+- [Docker Compose v2](https://docs.docker.com/compose/install/) (`docker compose`)
 
 ## Usage
 
 ```
-$ docker-compose build
-$ docker-compose up -d
+$ docker compose build
+$ docker compose up -d
 ```
 
 ### Generate NGINX log
